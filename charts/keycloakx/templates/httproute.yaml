@@ -60,9 +60,11 @@ spec:
       filters:
       {{- toYaml . | nindent 8 }}
     {{- end }}
+    {{- if not (include "keycloak.hasRequestRedirect" .filters) }}
       backendRefs:
         - name: {{ include "keycloak.fullname" $ }}-http
           port: {{ $httpRoute.servicePort }}
+    {{- end }}
     {{- end }}
 {{- end }}
 ---
@@ -130,8 +132,10 @@ spec:
       filters:
       {{- toYaml . | nindent 8 }}
     {{- end }}
+    {{- if not (include "keycloak.hasRequestRedirect" .filters) }}
       backendRefs:
         - name: {{ include "keycloak.fullname" $ }}-http
           port: {{ $httpRoute.servicePort }}
+    {{- end }}
     {{- end }}
 {{- end }}
