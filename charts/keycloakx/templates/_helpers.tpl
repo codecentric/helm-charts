@@ -95,3 +95,11 @@ Renders a complete tree, even values that contains template.
     {{- tpl (.value | toYaml) .context }}
   {{- end }}
 {{- end -}}
+
+{{/*
+Renders "true" if one of the given HTTPRoute filters is a RequestRedirect.
+The Gateway API rejects a rule that combines a RequestRedirect filter with backendRefs.
+*/}}
+{{- define "keycloak.hasRequestRedirect" -}}
+{{- range . }}{{- if eq .type "RequestRedirect" }}true{{- end }}{{- end }}
+{{- end }}

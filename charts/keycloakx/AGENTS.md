@@ -81,7 +81,7 @@ ct install --config ct.yaml --charts charts/keycloakx
 
 - `image.tag` default is **not** the chart version — it is `appVersion` (values.yaml keeps it `""`; users override with `image.tag` or pin `image.digest`).
 - `httpRoute.servicePort` must be an **integer** (schema enforces), while `ingress.servicePort` is a port **name** string (`http`). Don't mix them up.
-- `httpRoute.rules` schema uses `additionalProperties: false` — users cannot set `backendRefs`; the chart always points at `<fullname>-http`.
+- `httpRoute.rules` schema uses `additionalProperties: false` — users cannot set `backendRefs`; the chart always points at `<fullname>-http`, except for rules with a `RequestRedirect` filter, which get no `backendRefs` (the Gateway API rejects the combination).
 - `podDisruptionBudget` renders whenever the value is non-empty — setting any key creates the resource.
 - New top-level values must be added to `values.schema.json` (top-level keys were recently made to actually validate in #925).
 - `extraManifests` items may be strings or objects (both `tpl`'d via `keycloak.render`).
