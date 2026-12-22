@@ -18,7 +18,7 @@ spec:
   selector:
     matchLabels:
       {{- include "keycloak.selectorLabels" . | nindent 6 }}
-  {{- if not .Values.autoscaling.enabled }}
+  {{- if and (not .Values.autoscaling.enabled) (ne .Values.replicas nil) }}
   replicas: {{ .Values.replicas }}
   {{- end }}
   serviceName: {{ include "keycloak.fullname" . }}-headless

@@ -426,7 +426,7 @@
       "type": "string"
     },
     "replicas": {
-      "type": "integer"
+      "type": ["integer", "null"]
     },
     "resources": {
       "type": "object"
