@@ -13,7 +13,7 @@ Quarkus-based Keycloak (Keycloak-X), tracking the current Keycloak release (`app
 | `httproute.yaml` | Gateway API HTTPRoute (+ optional console route) | When `listenerSet.enabled`, parentRefs/hostnames are auto-derived from the ListenerSet. |
 | `listenerset.yaml` | Gateway API ListenerSet | Experimental (v1); namespace-level listener config without Gateway write access. |
 | `route.yaml` | OpenShift Route | Edge/passthrough/reencrypt TLS. |
-| `networkpolicy.yaml` | NetworkPolicy | Ingress (8080/8443/extraPorts) and optional egress rules. |
+| `networkpolicy.yaml` | NetworkPolicy | Ingress (8080/8443/extraPorts, plus JGroups 7800/57800 between the Keycloak pods) and optional egress rules. |
 | `hpa.yaml` | HPA (autoscaling/v2) | When enabled, `replicas` is omitted from the StatefulSet so the HPA owns it. |
 | `poddisruptionbudget.yaml` | PDB | `policy/v1` vs `v1beta1` chosen via `semverCompare`. Created if the `podDisruptionBudget` value has **any** key set. |
 | `servicemonitor.yaml` | ServiceMonitor ×2 | Loops over a dict of `serviceMonitor` + `extraServiceMonitor` (for the Keycloak Metrics SPI) in one template. |
