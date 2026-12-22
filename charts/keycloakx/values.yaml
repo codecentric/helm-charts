@@ -9,6 +9,7 @@ nameOverride: ""
 namespaceOverride: ""
 
 # The number of replicas to create (has no effect if autoscaling enabled)
+# Set to null to omit spec.replicas, e.g. when KEDA owns scaling
 replicas: 1
 
 # Additional labels applied to every resource in this chart, and on the StatefulSet's pods
